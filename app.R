@@ -31,6 +31,7 @@ choices = c("None", "Group1", "Group2", "Group3")
 # Dark2 palette from ColorBrewer
 group_cols = c(None = NA, Group1 = "#1b9e77",
                Group2 = "#d95f02", Group3 = "#7570b3")
+legend_style = "width: 20px; height: 20px; opacity: 0.5; background-color: "
 
 ui <- fluidPage(
     titlePanel("SafeHome Layers Test Map"),
@@ -44,6 +45,16 @@ ui <- fluidPage(
             actionButton("update", "Update Map")
         ),
         mainPanel(
+            # Legend
+            fluidRow(
+                column(width = 3, div(style = paste0(legend_style, group_cols["Group1"])),
+                       "Group 1"),
+                column(width = 3, div(style = paste0(legend_style, group_cols["Group2"])),
+                       "Group 2"),
+                column(width = 3, div(style = paste0(legend_style, group_cols["Group3"])),
+                       "Group 3"),
+            ),
+            # Map
             leafletOutput("map", height = "500px")
         )
     )
